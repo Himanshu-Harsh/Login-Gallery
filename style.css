@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#74ABE2,#5563DE);padding:20px}
+.container{width:100%;max-width:900px;background:rgba(255,255,255,0.06);border-radius:16px;padding:18px;backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,0.25)}
+.form-box, .dashboard{transition:opacity .45s ease}
+.form-box{max-width:420px;margin:0 auto;padding:30px;text-align:center}
+.form-box h2{color:#fff;margin-bottom:16px;font-weight:600;font-size:1.4rem}
+.input-group{margin:12px 0;position:relative}
+.input-group input{width:100%;padding:12px;border-radius:8px;border:none;outline:none;background:rgba(255,255,255,0.12);color:#fff;font-size:14px}
+.input-group input::placeholder{color:rgba(255,255,255,0.7)}
+.password-group .toggle-password{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:#fff}
+.remember{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;margin-top:6px}
+button{cursor:pointer;border:none;padding:10px 14px;border-radius:8px;background:#fff;color:#2b3be6;font-weight:600}
+#toggleText{color:#fff;font-size:13px;margin-top:12px;text-align:center}
+#toggleBtn{color:#ffd700;cursor:pointer;font-weight:600}
+#message{margin-top:12px;font-size:14px;color:#fff}
+
+/* Dashboard */
+.dashboard{display:flex;flex-direction:column;gap:16px;padding:20px}
+.dash-header{display:flex;justify-content:space-between;align-items:center;color:#fff}
+.dash-actions button{margin-left:8px;background:rgba(255,255,255,0.1);color:#fff;padding:8px 10px;border-radius:8px}
+.uploader{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff}
+.dropzone{width:100%;min-height:110px;border:2px dashed rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;border-radius:12px;padding:12px;flex-direction:column}
+.upload-btn{background:transparent;color:#fff;padding:8px 12px;border-radius:8px;border:2px solid rgba(255,255,255,0.08);cursor:pointer;display:inline-block;margin-top:8px}
+.upload-btn input{display:none}
+.hint{color:rgba(255,255,255,0.7);font-size:13px;text-align:center}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:8px}
+.card{background:rgba(255,255,255,0.03);border-radius:10px;padding:8px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+.card .meta{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:rgba(255,255,255,0.8)}
+.card button{background:transparent;color:#ff6b6b;padding:6px;border-radius:6px;border:1px solid rgba(255,107,107,0.2)}
+
+/* Modal (trash) */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);visibility:hidden;opacity:0;transition:opacity .25s ease,visibility .25s}
+.modal[aria-hidden="false"]{visibility:visible;opacity:1}
+.modal-content{background:#0f1724;color:#fff;border-radius:12px;width:90%;max-width:760px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,0.5)}
+.modal-content header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.modal-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;max-height:60vh;overflow:auto;padding:6px}
+
+/* Trash card */
+.trash-card{background:rgba(255,255,255,0.03);padding:8px;border-radius:8px;position:relative}
+.trash-card img{width:100%;height:100px;object-fit:cover;border-radius:6px}
+.trash-actions{display:flex;gap:6px;justify-content:space-between;margin-top:8px}
+
+/* Empty state */
+.empty{color:rgba(255,255,255,0.6);text-align:center;padding:14px}
+
+/* Responsive */
+@media (max-width:700px){.form-box{padding:22px}.gallery{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.card img{height:120px}}
+@media (max-width:420px){.container{padding:12px}.form-box{padding:18px}.gallery{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.card img{height:110px}}

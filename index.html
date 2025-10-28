@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth + Image Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="form-box" id="formBox">
+      <h2 id="formTitle">Sign Up</h2>
+      <form id="authForm">
+        <div class="input-group">
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+        <div class="input-group password-group">
+          <input type="password" id="password" placeholder="Enter your password" required minlength="6" />
+          <span class="toggle-password" id="togglePassword">👁️</span>
+        </div>
+        <div class="remember">
+          <input type="checkbox" id="rememberMe" />
+          <label for="rememberMe">Remember Me</label>
+        </div>
+        <button type="submit" id="submitBtn">Sign Up</button>
+      </form>
+      <p id="toggleText">Already have an account? <span id="toggleBtn">Login</span></p>
+      <p id="message"></p>
+    </div>
+
+    <!-- Dashboard (hidden until login) -->
+    <div class="dashboard" id="dashboard" style="display:none;">
+      <header class="dash-header">
+        <h2 id="dashTitle">My Gallery</h2>
+        <div class="dash-actions">
+          <button id="openTrashBtn" title="Open Trash">🗑️ Trash</button>
+          <button id="logoutBtn" title="Logout">Logout</button>
+        </div>
+      </header>
+
+      <section class="uploader">
+        <div id="dropzone" class="dropzone">
+          <p>Drag & drop images here or</p>
+          <label class="upload-btn">Choose Images
+            <input type="file" id="fileInput" accept="image/*" multiple>
+          </label>
+        </div>
+        <p class="hint">Supported: JPG, PNG, GIF. Max 5 MB per image.</p>
+      </section>
+
+      <section class="gallery" id="gallery"></section>
+    </div>
+  </div>
+
+  <!-- Trash Modal -->
+  <div class="modal" id="trashModal" aria-hidden="true">
+    <div class="modal-content">
+      <header>
+        <h3>Trash Bin</h3>
+        <button id="closeTrash">✖</button>
+      </header>
+      <div class="modal-body" id="trashBody"></div>
+      <footer>
+        <button id="emptyTrash">Empty Trash (Permanent)</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
